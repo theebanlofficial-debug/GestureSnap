@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080B16">
+  <meta name="description" content="Turn your world into a puzzle. Frame it with your hands, pinch to capture, and solve it with gestures.">
+  <title>AR Puzzle — Turn Your World Into a Puzzle</title>
+  <link rel="icon" th:href="@{/images/logo.svg}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body data-page="landing">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" th:href="@{/}" aria-label="AR Puzzle home">
+        <img th:src="@{/images/logo.svg}" alt="" width="42" height="42">
+        <span>AR <strong>PUZZLE</strong></span>
+      </a>
+      <div class="nav-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#instructions">Instructions</a>
+      </div>
+      <a class="button button-small button-primary" th:href="@{/game}">
+        Play now
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> The camera is your controller</div>
+        <h1>Turn Your World<br>Into a <span class="gradient-text">Puzzle.</span></h1>
+        <p class="hero-subtitle">Make a frame. Pinch to capture. Solve the puzzle.</p>
+        <p class="hero-description">Transform anything your webcam sees into an interactive puzzle. No controllers. No downloads. Just your hands.</p>
+        <div class="hero-actions">
+          <a class="button button-primary button-large" th:href="@{/game}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7V5z"/></svg>
+            Start Playing
+          </a>
+          <a class="text-link" href="#how-it-works">See how it works <span>↓</span></a>
+        </div>
+        <div class="privacy-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
+          Your camera feed stays on your device
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Illustration of the AR puzzle experience">
+        <div class="visual-glow"></div>
+        <div class="demo-device">
+          <div class="demo-device-top"><span class="mini-dot"></span> AR CAMERA <span class="demo-live">LIVE</span></div>
+          <div class="demo-camera">
+            <div class="demo-puzzle">
+              <div class="demo-piece p1"></div><div class="demo-piece p2"></div>
+              <div class="demo-piece p3"></div><div class="demo-piece p4"></div>
+            </div>
+            <div class="scan-line"></div>
+            <div class="frame-corner tl"></div><div class="frame-corner tr"></div>
+            <div class="frame-corner bl"></div><div class="frame-corner br"></div>
+            <svg class="hand-demo" viewBox="0 0 200 220" fill="none" aria-hidden="true">
+              <g stroke="#67E8F9" stroke-width="2" opacity=".9">
+                <path d="M38 190 65 134 66 80 75 37 83 34 90 77 98 27 107 25 111 76 122 34 131 35 129 84 143 54 152 58 140 107 155 131 145 158 105 190z"/>
+              </g>
+              <g fill="#A5F3FC"><circle cx="75" cy="37" r="5"/><circle cx="98" cy="27" r="5"/><circle cx="122" cy="34" r="5"/><circle cx="143" cy="54" r="5"/><circle cx="152" cy="58" r="5"/><circle cx="65" cy="134" r="4"/><circle cx="105" cy="190" r="4"/></g>
+            </svg>
+            <div class="frame-status"><span class="pulse-dot"></span> FRAME DETECTED</div>
+          </div>
+          <div class="demo-device-bottom">
+            <span><i></i> Hands tracked</span>
+            <span>2 hands · 42 landmarks</span>
+          </div>
+        </div>
+        <div class="floating-card float-capture">
+          <div class="float-icon purple"><svg viewBox="0 0 24 24"><path d="M8 12V5a2 2 0 0 1 4 0v6-8a2 2 0 0 1 4 0v8-5a2 2 0 0 1 4 0v10c0 4-3 6-7 6h-1c-3 0-5-2-6-4l-3-5a2 2 0 0 1 3-2l2 2"/></svg></div>
+          <div><strong>Pinch to capture</strong><span>Your scene, your puzzle</span></div>
+        </div>
+        <div class="floating-card float-score">
+          <span class="score-ring">98<small>%</small></span>
+          <div><strong>Looking sharp!</strong><span>Gesture control active</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip container" aria-label="Game highlights">
+      <span><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h3v3H8zM14 14h3v2h-3z"/></svg> 3 difficulty levels</span>
+      <span><svg viewBox="0 0 24 24"><path d="M4 12h4l3-8 4 16 3-8h2"/></svg> Real-time hand tracking</span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg> Private by design</span>
+    </section>
+
+    <section id="how-it-works" class="section container">
+      <div class="section-heading centered">
+        <span class="section-kicker">THREE SIMPLE MOVES</span>
+        <h2>From reality to <span class="gradient-text">play.</span></h2>
+        <p>Your hands are the only controller you need.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card glass-card">
+          <div class="step-visual frame-illustration">
+            <svg viewBox="0 0 260 160" fill="none" aria-hidden="true">
+              <path d="M54 44V28h20m112 0h20v16M54 116v16h20m112 0h20v-16" stroke="#60A5FA" stroke-width="4" stroke-linecap="round"/>
+              <rect x="75" y="43" width="110" height="75" rx="8" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="7 7"/>
+              <path d="M43 118c14-1 20-14 22-33l2-25 8-2 5 28 8-43 9 1 1 40 11-31 9 3-5 38 12-15 8 5-17 39-35 7z" fill="#1E3A8A" stroke="#93C5FD" stroke-width="2"/>
+              <g fill="#67E8F9"><circle cx="67" cy="60" r="4"/><circle cx="72" cy="88" r="4"/><circle cx="85" cy="43" r="4"/><circle cx="97" cy="85" r="4"/><circle cx="117" cy="52" r="4"/></g>
+            </svg>
+            <span class="step-number">01</span>
+          </div>
+          <h3>Frame it</h3>
+          <p>Hold up two hands and use your thumbs and index fingers to create a rectangular frame.</p>
+        </article>
+        <article class="step-card glass-card">
+          <div class="step-visual pinch-illustration">
+            <svg viewBox="0 0 260 160" fill="none" aria-hidden="true">
+              <circle cx="130" cy="76" r="43" fill="#8B5CF6" fill-opacity=".12" stroke="#8B5CF6" stroke-opacity=".35"/>
+              <path d="M42 131c21-3 31-19 34-45l2-37 15-3 8 42 13-68 17 3-5 65 21-49 16 6-18 56 21-22 12 10-34 55-46 7z" fill="#312E81" stroke="#C4B5FD" stroke-width="2"/>
+              <circle cx="83" cy="46" r="6" fill="#A78BFA"/><circle cx="117" cy="20" r="6" fill="#A78BFA"/>
+              <path d="M102 37l10 7m-20 9 11 5" stroke="#F0ABFC" stroke-width="3" stroke-linecap="round"/>
+              <path d="M186 43v22m-11-11h22" stroke="#F0ABFC" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="step-number">02</span>
+          </div>
+          <h3>Capture it</h3>
+          <p>Bring your thumb and index finger together. We’ll capture the real image inside your frame.</p>
+        </article>
+        <article class="step-card glass-card">
+          <div class="step-visual solve-illustration">
+            <div class="mini-puzzle"><i></i><i></i><i></i><i></i></div>
+            <svg class="mini-hand" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M17 89c10-4 14-13 15-27l1-19 8-1 4 20 6-31 9 1-2 28 8-20 8 3-8 29 11-8 7 6-18 24-23 4z" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2"/></svg>
+            <span class="step-number">03</span>
+          </div>
+          <h3>Solve it</h3>
+          <p>Point to a piece, pinch to grab, move it into place, then release to snap it home.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="features" class="section container">
+      <div class="section-heading">
+        <span class="section-kicker">BUILT FOR THE MOMENT</span>
+        <h2>Playful outside.<br><span class="gradient-text">Powerful underneath.</span></h2>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card glass-card">
+          <div class="feature-icon blue"><svg viewBox="0 0 24 24"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M8 12h8m-4-4v8"/></svg></div>
+          <h3>Your world, captured</h3><p>Every puzzle comes from a real frame captured through your webcam.</p>
+        </article>
+        <article class="feature-card glass-card">
+          <div class="feature-icon purple"><svg viewBox="0 0 24 24"><path d="M8 12V5a2 2 0 0 1 4 0v6-8a2 2 0 0 1 4 0v8-5a2 2 0 0 1 4 0v10c0 4-3 6-7 6h-1c-3 0-5-2-6-4l-3-5a2 2 0 0 1 3-2l2 2"/></svg></div>
+          <h3>Natural gestures</h3><p>MediaPipe tracks 21 landmarks per hand for responsive, intuitive control.</p>
+        </article>
+        <article class="feature-card glass-card">
+          <div class="feature-icon cyan"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h3v3H8zM14 14h3v2h-3z"/></svg></div>
+          <h3>Pick your challenge</h3><p>Start with 4 pieces or go all in with a 16-piece hand-controlled challenge.</p>
+        </article>
+        <article class="feature-card glass-card">
+          <div class="feature-icon pink"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3z"/></svg></div>
+          <h3>Instant feedback</h3><p>Live progress, snapping pieces, move tracking, and a score worth chasing.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="instructions" class="section container">
+      <div class="instructions-card glass-card">
+        <div class="instructions-copy">
+          <span class="section-kicker">A QUICK WARM-UP</span>
+          <h2>Get ready to<br><span class="gradient-text">use your hands.</span></h2>
+          <p>Find good lighting, keep your hands visible, and leave a little space around you.</p>
+          <a class="button button-primary" th:href="@{/game}">I’m ready <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="instruction-list">
+          <div><span class="instruction-index">01</span><div><strong>Allow your camera</strong><p>Your browser will ask for webcam access when the game opens.</p></div><span class="gesture-tag">OPEN HAND</span></div>
+          <div><span class="instruction-index">02</span><div><strong>Build the frame</strong><p>Use both hands. Separate your thumb and index finger on each hand.</p></div><span class="gesture-tag">TWO HANDS</span></div>
+          <div><span class="instruction-index">03</span><div><strong>Pinch to capture</strong><p>Touch thumb to index quickly once the frame is locked.</p></div><span class="gesture-tag">PINCH</span></div>
+          <div><span class="instruction-index">04</span><div><strong>Point, grab, release</strong><p>Your index finger moves the cursor. Pinch to pick up a piece.</p></div><span class="gesture-tag">SOLVE</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container final-cta">
+      <div class="cta-orb"></div>
+      <span class="section-kicker">NO CONTROLLER REQUIRED</span>
+      <h2>Your next puzzle is<br><span class="gradient-text">already in front of you.</span></h2>
+      <a class="button button-primary button-large" th:href="@{/game}"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5z"/></svg> Start Playing</a>
+      <p>Free to play · Works best in Chrome or Edge · Internet required for hand tracking</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" th:href="@{/}"><img th:src="@{/images/logo.svg}" alt="" width="34" height="34"><span>AR <strong>PUZZLE</strong></span></a>
+      <p>Make a frame. Make something playable.</p>
+      <span>© <span class="current-year">2026</span> AR Puzzle</span>
+    </div>
+  </footer>
+</body>
+</html>

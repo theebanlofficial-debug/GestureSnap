@@ -1,0 +1,13 @@
+target
+.git
+.gitignore
+.idea
+.vscode
+.vercel
+.env
+*.class
+*.jar
+*.war
+*.iml
+.DS_Store
+Thumbs.db

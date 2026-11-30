@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080B16">
+  <title>Puzzle Completed — AR Puzzle</title>
+  <link rel="icon" th:href="@{/images/logo.svg}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body data-page="completion" class="completion-body">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <header class="game-header"><a class="brand" th:href="@{/}"><img th:src="@{/images/logo.svg}" alt="" width="38" height="38"><span>AR <strong>PUZZLE</strong></span></a><span class="completion-header-label"><span class="pulse-dot"></span> PUZZLE COMPLETE</span></header>
+  <main class="completion-shell">
+    <section class="completion-card glass-card">
+      <div class="trophy-wrap"><div class="trophy-glow"></div><svg class="trophy" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M25 12h30v17c0 12-7 20-15 20s-15-8-15-20V12z" fill="url(#trophyGold)"/><path d="M25 18H14v7c0 8 5 13 13 13m28-20h11v7c0 8-5 13-13 13" stroke="#FCD34D" stroke-width="4"/><path d="M40 49v12m-13 7h26m-23-7h20" stroke="#FCD34D" stroke-width="5" stroke-linecap="round"/><path d="m40 20 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6z" fill="#FFF7D6"/><defs><linearGradient id="trophyGold" x1="25" y1="12" x2="55" y2="49"><stop stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs></svg></div>
+      <span class="section-kicker">NICELY DONE</span>
+      <h1>PUZZLE <span class="gradient-text">COMPLETED!</span></h1>
+      <p class="completion-subtitle">You turned a moment into a masterpiece.</p>
+      <div class="completion-content" id="completion-content">
+        <div class="completed-image-wrap"><img id="completed-image" alt="Your completed puzzle image"><div class="image-complete-badge"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg> 100% complete</div></div>
+        <div class="result-panel">
+          <div class="final-score"><span>FINAL SCORE</span><strong id="final-score">0</strong><small id="score-caption">Points earned</small></div>
+          <div class="result-stats"><div><span>Time taken</span><strong id="result-time">00:00</strong></div><div><span>Difficulty</span><strong id="result-difficulty">Easy</strong></div><div><span>Total moves</span><strong id="result-moves">0</strong></div></div>
+          <div class="score-saved" id="score-saved"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg><span>Result saved for this session</span></div>
+        </div>
+      </div>
+      <div class="empty-result" id="empty-result" hidden><h2>No completed puzzle yet</h2><p>Head back to the game, capture a scene, and solve your first puzzle.</p></div>
+      <div class="completion-actions"><a class="button button-primary button-large" th:href="@{/game}"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6M5 15a8 8 0 0 0 14 3M19 9A8 8 0 0 0 5 6"/></svg> Play Again</a><a class="button button-secondary button-large" th:href="@{/game?difficulty=medium}"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h3v3H8zM14 14h3v2h-3z"/></svg> Change Difficulty</a><a class="button button-ghost button-large" th:href="@{/}"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"/></svg> Back to Home</a></div>
+    </section>
+  </main>
+</body>
+</html>
